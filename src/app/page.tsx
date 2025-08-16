@@ -1,9 +1,9 @@
-import Card from "./components/Card";
+import Search from "./components/Search";
 
 export default function Home() {
   return (
-    <div className="h-screen flex items-center justify-center">
-      <Card />
+    <div className="">
+      <Search />
     </div>
   );
 }
