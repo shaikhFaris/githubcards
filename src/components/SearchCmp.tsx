@@ -8,7 +8,7 @@ export default function SearchCmp() {
   const router = useRouter();
   return (
     <form
-      className="flex border w-11/12 md:w-2/3 mx-auto rounded-full items-center gap-3 mt-5 md:mt-10 justify-between"
+      className="flex border w-[90%] md:w-2/3 mx-auto rounded-full items-center gap-3 mt-5 md:mt-10 justify-between"
       onSubmit={(e) => {
         e.preventDefault();
         if (!username) return;
