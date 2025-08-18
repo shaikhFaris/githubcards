@@ -68,6 +68,12 @@ export default async function page({
           <h3 className="text-2xl">Could Not Find User</h3>
         </div>
       );
+    } else {
+      return (
+        <div className="min-h-screen flex items-center gap-20 flex-wrap justify-center">
+          <h3 className="text-2xl">Some error occured</h3>
+        </div>
+      );
     }
   }
 
