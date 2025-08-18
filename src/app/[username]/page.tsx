@@ -76,7 +76,7 @@ export default async function page({
 
   return (
     <div>
-      <div className="min-h-screen flex items-center gap-20 flex-wrap justify-center">
+      <div className="min-h-screen flex flex-col md:flex-row items-center gap-5 md:gap-10 lg:gap-20 justify-center">
         <Card cardData={cardData} />
         <Download />
       </div>

@@ -37,12 +37,8 @@ export default function Card({ cardData }: { cardData: CardDetails }) {
         </ul>
       </div>
       <h1 className="mt-8 text-center">Github Wizard</h1>
-      <p className="absolute left-3 text-xs text-[var(--secondary)] bottom-3">
-        Built with{" "}
-        <span>
-          <FaHeart className="inline" />
-        </span>{" "}
-        by Faris
+      <p className="absolute left-3 text-[10px] text-[var(--secondary)] bottom-3">
+        62 79 20 66 61 72 69 73
       </p>
     </div>
   );
