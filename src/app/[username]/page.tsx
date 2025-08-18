@@ -45,24 +45,21 @@ export default async function page({
     cardData.company = data.company || "xxxx";
     cardData.username = data.login;
 
-    let stars: number = 0,
-      reposUrl: string;
-
-    reposUrl = data.repos_url;
+    let stars: number = 0;
+    // const reposUrl: string = data.repos_url;
 
     const repData = (await baseAxios.get(`/${username}/repos`)).data;
-
     if (repData.length > 0) {
+      // eslint-disable-next-line
       repData.map((el: any) => {
         stars += el.stargazers_count;
       });
     }
     cardData.stars = stars;
-
-    console.log(cardData);
-  } catch (error: any) {
-    console.log(error);
-    if (error.status === 404) {
+  } catch (err: unknown) {
+    const error = err as AxiosError;
+    // console.log(error);
+    if (error.response?.status === 404) {
       return (
         <div className="min-h-screen flex items-center gap-20 flex-wrap justify-center">
           <h3 className="text-2xl">Could Not Find User</h3>

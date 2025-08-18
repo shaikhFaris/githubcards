@@ -1,7 +1,6 @@
 "use client";
 
 import * as htmlToImage from "html-to-image";
-import { toPng } from "html-to-image";
 
 const handleDownload = async () => {
   const node = document.getElementById("github-card");
