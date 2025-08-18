@@ -1,6 +1,7 @@
 import { FaGithub, FaHeart } from "react-icons/fa";
+import { CardDetails } from "../app/[username]/page";
 
-export default function Card() {
+export default function Card({ cardData }: { cardData: CardDetails }) {
   return (
     <div
       className="w-[400px] pointer-events-none text-shadow-lg relative p-3 bg-black shadow-zinc-900 shadow-2xl h-[450px]"
@@ -17,22 +18,22 @@ export default function Card() {
         <div>
           <FaGithub className="text-lg" />
         </div>
-        <p className="text-sm">@farisshaikh</p>
+        <p className="text-sm">@{cardData.twt_username}</p>
       </div>
       <div className="mt-20 flex flex-col items-center justify-center">
-        <h3 className="z-20 text-center text-4xl">shaikhFaris</h3>
-        <p className="text-[var(--secondary)]">nothing.sh</p>
+        <h3 className="z-20 text-center text-4xl">{cardData.username}</h3>
+        <p className="text-[var(--secondary)]">{cardData.bio}</p>
       </div>
       <div className="mt-8 text-xl text-[#b6b9fc] gap-20 justify-center flex">
         <ul className="flex flex-col z-20 items-start">
-          <li>followers: xxx</li>
-          <li>following: xxx</li>
-          <li>company: xxx</li>
+          <li>followers: {cardData.followers}</li>
+          <li>following: {cardData.following}</li>
+          <li>company: {cardData.company}</li>
         </ul>
         <ul className="flex flex-col z-20 items-start">
-          <li>repos: xxx</li>
-          <li>stars: xxx</li>
-          <li>gists: xxx</li>
+          <li>repos: {cardData.repos}</li>
+          <li>stars: {cardData.stars}</li>
+          <li>gists: {cardData.gists}</li>
         </ul>
       </div>
       <h1 className="mt-8 text-center">Github Wizard</h1>

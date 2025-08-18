@@ -1,8 +1,9 @@
-import Card from "../components/Card";
-import Download from "../components/Download";
+import { AxiosError } from "axios";
+import Card from "../../components/Card";
+import Download from "../../components/Download";
 import { baseAxios } from "@/axios/baseAxios";
 
-interface CardDetails {
+export interface CardDetails {
   twt_username: string;
   bio: string;
   followers: number;
@@ -11,6 +12,7 @@ interface CardDetails {
   stars: number;
   company: string;
   gists: number;
+  username: string;
 }
 
 export default async function page({
@@ -19,7 +21,6 @@ export default async function page({
   params: Promise<{ username: string }>;
 }) {
   const username = (await params).username;
-  console.log(username);
 
   const cardData: CardDetails = {
     twt_username: "xxxx",
@@ -30,18 +31,19 @@ export default async function page({
     stars: 0,
     company: "xxxx",
     gists: 0,
+    username: "xxxx",
   };
 
   try {
     const data = (await baseAxios.get(`/${username}`)).data;
-    console.log(data);
-
     cardData.followers = data.followers;
     cardData.following = data.following;
-    cardData.bio = data.bio;
+    cardData.bio = data.bio || "no bio";
     cardData.repos = data.public_repos;
     cardData.gists = data.public_gists;
-    cardData.twt_username = data.twitter_username;
+    cardData.twt_username = data.twitter_username || "xxxx";
+    cardData.company = data.company || "xxxx";
+    cardData.username = data.login;
 
     let stars: number = 0,
       reposUrl: string;
@@ -58,13 +60,21 @@ export default async function page({
     cardData.stars = stars;
 
     console.log(cardData);
-  } catch (error) {
+  } catch (error: any) {
     console.log(error);
+    if (error.status === 404) {
+      return (
+        <div className="min-h-screen flex items-center gap-20 flex-wrap justify-center">
+          <h3 className="text-2xl">Could Not Find User</h3>
+        </div>
+      );
+    }
   }
+
   return (
     <div>
       <div className="min-h-screen flex items-center gap-20 flex-wrap justify-center">
-        <Card />
+        <Card cardData={cardData} />
         <Download />
       </div>
     </div>
