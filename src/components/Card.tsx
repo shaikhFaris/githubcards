@@ -22,13 +22,22 @@ export default function Card({ cardData }: { cardData: CardDetails }) {
       </div>
       <div className="mt-20 flex flex-col items-center justify-center">
         <h3 className="z-20 text-center text-4xl">{cardData.username}</h3>
-        <p className="text-[var(--secondary)]">{cardData.bio}</p>
+        <p className="text-[var(--secondary)] text-center w-[70%]">
+          {cardData.bio.length <= 85
+            ? cardData.bio
+            : cardData.bio.substring(0, 85) + "..."}
+        </p>
       </div>
       <div className="mt-8 text-xl text-[#b6b9fc] gap-20 justify-center flex">
         <ul className="flex flex-col z-20 items-start">
           <li>followers: {cardData.followers}</li>
           <li>following: {cardData.following}</li>
-          <li>company: {cardData.company}</li>
+          <li>
+            company:{" "}
+            {cardData.company.length <= 10
+              ? cardData.company
+              : cardData.company.substring(0, 10) + "..."}
+          </li>
         </ul>
         <ul className="flex flex-col z-20 items-start">
           <li>repos: {cardData.repos}</li>
