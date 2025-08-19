@@ -48,14 +48,26 @@ export default async function page({
     let stars: number = 0;
     // const reposUrl: string = data.repos_url;
 
-    const repData = (await baseAxios.get(`/${username}/repos`)).data;
-    if (repData.length > 0) {
-      // eslint-disable-next-line
-      repData.map((el: any) => {
-        stars += el.stargazers_count;
-      });
+    const iteration =
+      Math.trunc(data.public_repos / 100) > 1
+        ? Math.trunc(data.public_repos / 100) + 1
+        : 1;
+    console.log("iteration: ", iteration);
+
+    for (let i = 1; i <= iteration; i++) {
+      const repData = (await baseAxios.get(`/${username}/repos?per_page=100&page=${i}`))
+        .data;
+
+      if (repData.length > 0) {
+        // eslint-disable-next-line
+        repData.map((el: any) => {
+          stars += el.stargazers_count;
+        });
+      }
     }
-    cardData.stars = stars;
+    cardData.stars += stars;
+
+    console.log(cardData);
   } catch (err: unknown) {
     const error = err as AxiosError;
     // console.log(error);
