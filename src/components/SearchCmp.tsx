@@ -12,7 +12,6 @@ export default function SearchCmp() {
       onSubmit={(e) => {
         e.preventDefault();
         if (!username) return;
-        console.log("route");
 
         router.push(`/${username}`);
       }}

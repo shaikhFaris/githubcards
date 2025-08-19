@@ -67,7 +67,7 @@ export default async function page({
     }
     cardData.stars += stars;
 
-    console.log(cardData);
+    // console.log(cardData);
   } catch (err: unknown) {
     const error = err as AxiosError;
     // console.log(error);
